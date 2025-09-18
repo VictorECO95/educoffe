@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero" style="background: linear-gradient(135deg, var(--primary-color), var(--accent-color)); color: white; padding: 6rem 0;">
+    <div class="container" style="text-align: center;">
+        <h1 style="font-size: 3rem; margin-bottom: 1rem;">
+            <i class="fas fa-seedling" style="color: var(--secondary-color);"></i>
+            CaféEduca
+        </h1>
+        <p style="font-size: 1.3rem; margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+            Sistema integral de formación para el cultivo, procesamiento y comercialización del café
+        </p>
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+            <a href="{{ url_for('contenido') }}" class="btn btn-secondary">
+                <i class="fas fa-book-open"></i> Explorar Contenido
+            </a>
+            {% if not session.user_id %}
+                <a href="{{ url_for('register') }}" class="btn" style="background-color: rgba(255,255,255,0.2); color: white;">
+                    <i class="fas fa-user-plus"></i> Únete Ahora
+                </a>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <h2 style="text-align: center; margin-bottom: 3rem; color: var(--primary-color); font-size: 2.5rem;">
+            Nuestro Proyecto
+        </h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+            <div style="background: var(--gray-light); padding: 2rem; border-radius: 10px; border-left: 5px solid var(--primary-color);">
+                <h3 style="color: var(--accent-color); margin-bottom: 1rem;">
+                    <i class="fas fa-leaf"></i> Cultivo Sostenible
+                </h3>
+                <p>Aprende las mejores prácticas para el cultivo de café, desde la selección de variedades hasta técnicas de manejo integrado de cultivos que respetan el medio ambiente.</p>
+            </div>
+            <div style="background: var(--gray-light); padding: 2rem; border-radius: 10px; border-left: 5px solid var(--secondary-color);">
+                <h3 style="color: var(--accent-color); margin-bottom: 1rem;">
+                    <i class="fas fa-cogs"></i> Procesamiento de Calidad
+                </h3>
+                <p>Domina los procesos de beneficio húmedo y seco, control de calidad, y técnicas que realzan las características organolépticas de tu café.</p>
+            </div>
+            <div style="background: var(--gray-light); padding: 2rem; border-radius: 10px; border-left: 5px solid var(--accent-color);">
+                <h3 style="color: var(--accent-color); margin-bottom: 1rem;">
+                    <i class="fas fa-chart-line"></i> Comercialización Efectiva
+                </h3>
+                <p>Desarrolla estrategias de mercadeo, certificaciones, canales de venta y relaciones comerciales que maximicen el valor de tu producción.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" style="background: linear-gradient(45deg, rgba(101,153,56,0.1), rgba(255,204,0,0.1));">
+    <div class="container" style="text-align: center;">
+        <h2 style="color: var(--primary-color); margin-bottom: 2rem; font-size: 2.5rem;">¿Por qué CaféEduca?</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 3rem; margin-top: 3rem;">
+            <div>
+                <div style="background: var(--secondary-color); width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">
+                    <i class="fas fa-graduation-cap" style="font-size: 2rem; color: var(--accent-color);"></i>
+                </div>
+                <h4 style="color: var(--accent-color); margin-bottom: 1rem;">Educación Especializada</h4>
+                <p>Contenido creado por expertos en la industria cafetera con años de experiencia práctica.</p>
+            </div>
+            <div>
+                <div style="background: var(--secondary-color); width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">
+                    <i class="fas fa-robot" style="font-size: 2rem; color: var(--accent-color);"></i>
+                </div>
+                <h4 style="color: var(--accent-color); margin-bottom: 1rem;">Asistente IA</h4>
+                <p>Acceso 24/7 a un asistente inteligente especializado en resolver dudas sobre café.</p>
+            </div>
+            <div>
+                <div style="background: var(--secondary-color); width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">
+                    <i class="fas fa-users" style="font-size: 2rem; color: var(--accent-color);"></i>
+                </div>
+                <h4 style="color: var(--accent-color); margin-bottom: 1rem;">Comunidad</h4>
+                <p>Conecta con otros productores y profesionales del sector cafetero.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
